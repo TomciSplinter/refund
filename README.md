@@ -142,9 +142,10 @@ compile. Keep it.
 
 ## Deploying the site on Vercel
 
-Import this repository in Vercel and deploy from the repository root;
-`vercel.json` already sets the build (`npm run web:build`), the output folder
-(`web/dist`) and the rewrite that makes links like `/coin/<address>` work.
+Import this repository in Vercel. It works with the project's Root Directory
+set to either the repository root or `web`: each has a `vercel.json` that sets
+the build, the output folder and the rewrite that makes links like
+`/coin/<address>` work.
 
 Set three environment variables in the Vercel project, then redeploy:
 
