@@ -1,4 +1,4 @@
-// API + indexer, and the keeper too when KEEPER_KEYPAIR is set.
+// API + indexer, and the keeper too when KEEPER_KEYPAIR is set. Runs on Railway from the root Dockerfile.
 import { RefundPadClient } from "@refund-pad/sdk";
 import { Connection } from "@solana/web3.js";
 import { buildApi } from "./api";
