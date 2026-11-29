@@ -1,0 +1,19 @@
+[toolchain]
+anchor_version = "0.31.1"
+
+[features]
+resolution = false
+skip-lint = false
+
+[programs.localnet]
+refund_pad = "5gXE6gRx3uGwioUzs6AMCff6M7jyV7yh1QHAbQdHFkoz"
+
+[programs.devnet]
+refund_pad = "5gXE6gRx3uGwioUzs6AMCff6M7jyV7yh1QHAbQdHFkoz"
+
+[provider]
+cluster = "localnet"
+wallet = "~/.config/solana/id.json"
+
+[scripts]
+test = "cargo test -p refund-pad-tests -- --nocapture"

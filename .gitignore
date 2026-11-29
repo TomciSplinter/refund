@@ -1,0 +1,9 @@
+target/
+node_modules/
+.anchor/
+test-ledger/
+.localnet/
+.localnet-validator.log
+dist/
+data/
+.env
