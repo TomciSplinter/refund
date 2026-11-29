@@ -42,8 +42,8 @@ created under.
 |---|---|
 | Supply | 1,000,000,000 (6 decimals, Token-2022 with on-mint metadata) |
 | On the curve / to the pool | 793.1M / 206.9M |
-| Virtual reserves | 30 SOL / 1,073M tokens |
-| SOL to bond | about 85 |
+| Virtual reserves | 21.176 SOL / 1,073M tokens |
+| SOL to bond | about 60 |
 | Time to bond | 24 hours |
 | Early-exit fee | 3% |
 | Failed-launch refund fee | 1% |
@@ -56,7 +56,7 @@ created under.
 Hard caps in code: refund and graduation fees at most 10%, launch fee at most
 1 SOL. At graduation the pool receives the escrow minus the graduation fee,
 Raydium's own pool-creation fee (0.15 SOL on mainnet, read live from Raydium's
-config) and the rent reserve: about 83.1 of 85 SOL.
+config) and the rent reserve: about 58.6 of 60 SOL.
 
 ## Run it locally
 

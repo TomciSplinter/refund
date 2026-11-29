@@ -55,7 +55,7 @@ try {
   await sendIxs(connection, admin, [await client.updateConfig({ admin: admin.publicKey, terms: real })]);
 }
 assert.deepEqual((await client.config())!.terms, real);
-ok("real terms restored (24h, 85 SOL)");
+ok("real terms restored");
 console.log("   fail coin", failMint.toBase58(), "\n   bond coin", bondMint.toBase58());
 
 const failQuote = await buy(buyer, failMint, 20_000_000n);

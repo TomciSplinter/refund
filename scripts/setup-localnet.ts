@@ -29,7 +29,8 @@ export const defaultTerms = (): Terms => ({
   migrationGraceSecs: n("MIGRATION_GRACE_SECS", 24 * 3600),
   totalSupply: 1_000_000_000_000_000n,
   curveSupply: 793_100_000_000_000n,
-  virtualSol: 30_000_000_000n,
+  // 21.176 SOL of virtual liquidity sells the curve out at about 60 SOL.
+  virtualSol: BigInt(n("VIRTUAL_SOL_LAMPORTS", 21_176_000_000)),
   virtualToken: 1_073_000_000_000_000n,
 });
 
