@@ -41,7 +41,7 @@ pub mod state;
 use errors::PadError;
 use state::*;
 
-declare_id!("5gXE6gRx3uGwioUzs6AMCff6M7jyV7yh1QHAbQdHFkoz");
+declare_id!("F6MyXd5o7SMnhwsLmKiznTt33xKxSL5MgDRXHbYtFXeR");
 
 #[program]
 pub mod refund_pad {
