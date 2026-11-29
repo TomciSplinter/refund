@@ -12,7 +12,7 @@
 import { RefundPadClient, launchPda, positionPda, quoteBuy } from "@refund-pad/sdk";
 import { Connection, Keypair, PublicKey, Transaction, VersionedTransaction } from "@solana/web3.js";
 import assert from "node:assert/strict";
-import { mkdirSync } from "node:fs";
+import { mkdirSync, readFileSync } from "node:fs";
 import puppeteer, { type Page } from "puppeteer-core";
 import { RPC_URL, fund, sleep } from "./lib";
 
@@ -25,8 +25,13 @@ const ok = (msg: string) => console.log(`   ok  ${msg}`);
 
 const connection = new Connection(RPC_URL, "confirmed");
 const client = new RefundPadClient(connection);
-const wallet = Keypair.generate();
-await fund(connection, wallet.publicKey, 20);
+// WALLET_KEYPAIR: use an existing funded wallet (devnet); otherwise a fresh one is airdropped (local node).
+const wallet = process.env.WALLET_KEYPAIR
+  ? Keypair.fromSecretKey(Uint8Array.from(JSON.parse(readFileSync(process.env.WALLET_KEYPAIR, "utf8"))))
+  : Keypair.generate();
+if (!process.env.WALLET_KEYPAIR) await fund(connection, wallet.publicKey, 20);
+const BUY = process.env.BUY_SOL ?? "0.25", FIRST_BUY = process.env.FIRST_BUY_SOL ?? "0.1";
+const buyLamports = BigInt(Math.round(Number(BUY) * 1e9));
 
 const browser = await puppeteer.launch({ executablePath: CHROME, headless: true, args: ["--no-sandbox", "--disable-gpu"] });
 const page = await browser.newPage();
@@ -138,17 +143,17 @@ try {
   await page.goto(`${SITE}/coin/${target.mint}`, { waitUntil: "networkidle2" });
   await waitText(`Buy ${target.symbol}`);
   const before = (await client.launch(mint))!;
-  const expected = quoteBuy(before.terms, before.tokensSold, 250_000_000n);
-  await setInput(".amount input", "0.25");
+  const expected = quoteBuy(before.terms, before.tokensSold, buyLamports);
+  await setInput(".amount input", BUY);
   await sleep(300);
   await clickText(".side .btn", "Buy");
   await waitText(`Buy ${target.symbol}: done`);
   const position = await until("position on chain", () => client.position(mint, wallet.publicKey));
-  assert.equal(position.solPaid, 250_000_000n);
+  assert.equal(position.solPaid, buyLamports);
   assert.equal(position.tokens, expected.tokensOut, "tokens received match the quote the page showed");
   await waitText("Your buy");
   await shot("2-after-buy");
-  ok(`bought 0.25 SOL of ${target.symbol} with the Buy button; position on chain matches the quote`);
+  ok(`bought ${BUY} SOL of ${target.symbol} with the Buy button; position on chain matches the quote`);
 
   console.log("\n== exit early");
   const balanceBefore = await connection.getBalance(wallet.publicKey);
@@ -156,7 +161,8 @@ try {
   await waitText("Exit early: done");
   await until("position closed", async () => !(await client.position(mint, wallet.publicKey)));
   const got = (await connection.getBalance(wallet.publicKey)) - balanceBefore;
-  assert.ok(got > 0.24 * 1e9 && got < 0.25 * 1e9, `refund of about 0.2425 SOL plus rent, got ${got / 1e9}`);
+  const back = Number(buyLamports) * 0.97;
+  assert.ok(got > back && got < back + 0.003e9, `refund of ${back / 1e9} SOL plus rent, got ${got / 1e9}`);
   ok("exited with the Exit early button; SOL came back minus the 3% fee");
 
   console.log("\n== launch a coin");
@@ -166,7 +172,12 @@ try {
   await page.type("#name", "Click Test");
   await page.type("#symbol", "click");
   await page.type("#description", "Launched by the UI check.");
-  await page.type("#firstBuy", "0.1");
+  await page.type("#firstBuy", FIRST_BUY);
+  if (process.env.IMAGE) {
+    const input = await page.$("#image");
+    await (input as any).uploadFile(process.env.IMAGE);
+    await sleep(800);
+  }
   await sleep(300);
   await shot("3-launch-form");
   await clickText("form .btn", "Launch coin");
@@ -175,18 +186,36 @@ try {
   const launched = await until("launch on chain", () => client.launch(newMint));
   assert.equal(launched.creator.toBase58(), wallet.publicKey.toBase58());
   const first = await until("first buy on chain", () => client.position(newMint, wallet.publicKey));
-  assert.equal(first.solPaid, 100_000_000n);
+  assert.equal(first.solPaid, BigInt(Math.round(Number(FIRST_BUY) * 1e9)));
   assert.ok(await connection.getAccountInfo(positionPda(launchPda(newMint), wallet.publicKey)));
   await waitText("Click Test", 20_000);
   await waitText("Your buy");
   await shot("4-new-coin");
   ok("launched a coin with a first buy from the form; landed on its page");
+  if (process.env.IMAGE) {
+    const view = await until("image in the API", async () => {
+      const r = (await (await fetch(`${API}/launches/${newMint.toBase58()}`)).json()) as { launch: { image: string } };
+      return r.launch.image || null;
+    }, 60_000);
+    const img = await fetch(view);
+    assert.equal(img.status, 200);
+    assert.ok((await page.evaluate(() => [...document.images].some((i) => i.complete && i.naturalWidth > 0 && /files/.test(i.src)))), "image shows on the coin page");
+    ok(`uploaded image is stored by the server (${view}) and shown on the coin page`);
+  }
 
   console.log("\n== my buys");
   await page.goto(`${SITE}/me`, { waitUntil: "networkidle2" });
   await waitText("Click Test", 20_000);
   await shot("5-my-buys");
   ok("My buys lists the new position");
+
+  for (const [i, m] of (process.env.EXTRA_COINS ?? "").split(",").filter(Boolean).entries()) {
+    await page.goto(`${SITE}/coin/${m}`, { waitUntil: "networkidle2" });
+    await sleep(2500);
+    await shot(`6-coin-${i}`);
+    const text = await page.evaluate(() => document.querySelector(".side")?.textContent?.replace(/\s+/g, " ").slice(0, 220) ?? "");
+    ok(`coin page ${m.slice(0, 6)}: ${text}`);
+  }
 
   assert.deepEqual(errors, [], "no errors in the browser console");
   ok("no errors in the browser console");
