@@ -36,6 +36,9 @@ export type RefundPad = {
           "signer": true
         },
         {
+          "name": "config"
+        },
+        {
           "name": "launch",
           "writable": true
         },
@@ -603,7 +606,7 @@ export type RefundPad = {
     {
       "code": 6003,
       "name": "paused",
-      "msg": "New launches are paused"
+      "msg": "Paused: no new launches or buys; refunds stay open"
     },
     {
       "code": 6004,

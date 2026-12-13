@@ -11,6 +11,8 @@ name = "refund_pad"
 
 [features]
 default = []
+# Build for devnet: pins the devnet Raydium CPMM program instead of mainnet.
+devnet = []
 cpi = ["no-entrypoint"]
 no-entrypoint = []
 no-idl = []

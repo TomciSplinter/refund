@@ -60,6 +60,7 @@ pub mod refund_pad {
             pool.rent_reserve_lamports <= MAX_POOL_RENT_RESERVE_LAMPORTS,
             PadError::InvalidParams
         );
+        require_keys_eq!(pool.program, pool::RAYDIUM_CPMM_ID, PadError::InvalidPoolAccount);
         let config = &mut ctx.accounts.config;
         config.admin = ctx.accounts.admin.key();
         config.fee_recipient = fee_recipient;
@@ -85,6 +86,7 @@ pub mod refund_pad {
                 v.rent_reserve_lamports <= MAX_POOL_RENT_RESERVE_LAMPORTS,
                 PadError::InvalidParams
             );
+            require_keys_eq!(v.program, pool::RAYDIUM_CPMM_ID, PadError::InvalidPoolAccount);
             config.pool = v;
         }
         if let Some(v) = update.paused {
@@ -261,6 +263,7 @@ pub mod refund_pad {
     pub fn buy(ctx: Context<Buy>, sol_in: u64, min_tokens_out: u64) -> Result<()> {
         let now = Clock::get()?.unix_timestamp;
         let launch = &mut ctx.accounts.launch;
+        require!(!ctx.accounts.config.paused, PadError::Paused);
         require!(launch.status == LaunchStatus::Active, PadError::NotActive);
         require!(now < launch.deadline, PadError::DeadlinePassed);
         require!(sol_in >= MIN_BUY_LAMPORTS, PadError::BuyTooSmall);
@@ -746,6 +749,8 @@ pub struct CreateLaunch<'info> {
 pub struct Buy<'info> {
     #[account(mut)]
     pub buyer: Signer<'info>,
+    #[account(seeds = [b"config"], bump = config.bump)]
+    pub config: Account<'info, Config>,
     #[account(mut, seeds = [b"launch", launch.mint.as_ref()], bump = launch.bump)]
     pub launch: Account<'info, Launch>,
     #[account(mut, seeds = [b"escrow", launch.key().as_ref()], bump = launch.escrow_bump)]
@@ -818,8 +823,8 @@ pub struct Migrate<'info> {
     )]
     pub escrow_wsol: UncheckedAccount<'info>,
 
-    /// CHECK: must be the configured pool program.
-    #[account(executable, address = config.pool.program @ PadError::InvalidPoolAccount)]
+    /// CHECK: must be Raydium CPMM, pinned in code (not taken from config).
+    #[account(executable, address = pool::RAYDIUM_CPMM_ID @ PadError::InvalidPoolAccount)]
     pub pool_program: UncheckedAccount<'info>,
     /// CHECK: must be the configured AmmConfig, owned by the pool program.
     #[account(

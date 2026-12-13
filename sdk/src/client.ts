@@ -251,6 +251,7 @@ export class RefundPadClient {
       .buy(bn(args.solIn), bn(args.minTokensOut))
       .accountsStrict({
         buyer: args.buyer,
+        config: configPda(),
         launch,
         escrow: escrowPda(launch),
         position: positionPda(launch, args.buyer),

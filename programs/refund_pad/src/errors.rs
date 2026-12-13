@@ -8,7 +8,7 @@ pub enum PadError {
     FeeTooHigh,
     #[msg("Invalid curve or timing parameters")]
     InvalidParams,
-    #[msg("New launches are paused")]
+    #[msg("Paused: no new launches or buys; refunds stay open")]
     Paused,
     #[msg("Name, symbol or URI is too long or empty")]
     InvalidMetadata,
