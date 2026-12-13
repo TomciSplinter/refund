@@ -55,7 +55,7 @@ try {
   await sendIxs(connection, admin, [await client.updateConfig({ admin: admin.publicKey, terms: real })]);
 }
 assert.deepEqual((await client.config())!.terms, real);
-ok("real terms restored");
+ok("real terms restored (24h, 85 SOL)");
 console.log("   fail coin", failMint.toBase58(), "\n   bond coin", bondMint.toBase58());
 
 const failQuote = await buy(buyer, failMint, 20_000_000n);
@@ -95,7 +95,7 @@ const refundEv = await until("Refunded event in the API", async () => (await eve
 assert.equal(await feePayer(refundEv.signature), keeper.toBase58());
 const expected = failQuote.solCost - (failQuote.solCost * BigInt(real.failedRefundFeeBps)) / 10_000n;
 assert.equal(BigInt(refundEv.sol!), expected);
-ok(`keeper refunded the buyer ${sol(refundEv.sol!)} SOL (paid 0.02, 1% fee); wallet went up ${sol(got)} incl. position rent`);
+ok(`keeper refunded the buyer ${sol(BigInt(refundEv.sol!))} SOL (paid 0.02, 1% fee); wallet went up ${sol(got)} incl. position rent`);
 const failView = ((await (await fetch(`${API}/launches/${failMint.toBase58()}`)).json()) as { launch: { phase: string; solEscrowed: string } }).launch;
 assert.equal(failView.phase, "failed");
 assert.equal(failView.solEscrowed, "0");

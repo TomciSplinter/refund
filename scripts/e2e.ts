@@ -17,6 +17,7 @@ import {
   raydiumPoolKeys,
   sendIxs,
   solToGraduate,
+  graduationTarget,
 } from "@refund-pad/sdk";
 import { Keypair, LAMPORTS_PER_SOL, PublicKey } from "@solana/web3.js";
 import assert from "node:assert/strict";
@@ -168,7 +169,10 @@ try {
   assert.ok(migrated.pool?.equals(keys.pool));
   assert.equal(await tokenBalance(keys.vaultMint), terms.totalSupply - terms.curveSupply);
   const poolSol = await tokenBalance(keys.vaultWsol);
-  assert.ok(poolSol > 82n * SOL && poolSol < 84n * SOL, `pool SOL ${poolSol}`);
+  // Escrow minus the 2% graduation fee, Raydium's 0.15 SOL creation fee and the rent reserve.
+  const target = graduationTarget(terms);
+  const expectedPool = target - (target * BigInt(terms.graduationFeeBps)) / 10_000n - 150_000_000n - config.pool.rentReserveLamports;
+  assert.ok(poolSol >= expectedPool - SOL / 100n && poolSol <= expectedPool + SOL / 10n, `pool SOL ${poolSol}, expected about ${expectedPool}`);
   assert.equal((await connection.getTokenSupply(keys.lpMint)).value.amount, "0");
   assert.equal(await balance(escrowPda(launchB)), rentFloor);
   ok(`keeper created the Raydium pool with ${Number(poolSol) / 1e9} SOL; LP supply is 0 (burned)`);

@@ -15,6 +15,13 @@ pub const INITIALIZE_DISCRIMINATOR: [u8; 8] = [175, 175, 109, 31, 13, 152, 155, 
 
 pub const POOL_SEED: &[u8] = b"pool";
 
+/// The only pool program `migrate` will ever call. Pinned in code so that no
+/// admin key can point graduated escrows at a different program.
+#[cfg(not(feature = "devnet"))]
+pub const RAYDIUM_CPMM_ID: Pubkey = pubkey!("CPMMoo8L3F4NbTegBCKVNunggL7H1ZpdTHKxQB5qKP1C");
+#[cfg(feature = "devnet")]
+pub const RAYDIUM_CPMM_ID: Pubkey = pubkey!("DRaycpLY18LhpbydsBWbVJtxpNv9oXPgjRSfpF2bWpYb");
+
 /// Byte offset of `create_pool_fee` inside Raydium's AmmConfig account:
 /// 8 (discriminator) + bump (1) + disable_create_pool (1) + index (2)
 /// + trade, protocol and fund fee rates (3 * 8).

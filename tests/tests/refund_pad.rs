@@ -296,6 +296,7 @@ impl Env {
             program_id: refund_pad::ID,
             accounts: refund_pad::accounts::Buy {
                 buyer: buyer.pubkey(),
+                config: self.config,
                 launch: *launch,
                 escrow: escrow_pda(launch),
                 position: position_pda(launch, &buyer.pubkey()),
@@ -572,6 +573,7 @@ fn buy_limits() {
         program_id: refund_pad::ID,
         accounts: refund_pad::accounts::Buy {
             buyer: a.pubkey(),
+            config: env.config,
             launch,
             escrow: escrow_pda(&launch),
             position: position_pda(&launch, &a.pubkey()),
@@ -775,6 +777,25 @@ fn config_is_capped_and_terms_are_locked_per_launch() {
         data: refund_pad::instruction::CreateLaunch { name: "x".into(), symbol: "x".into(), uri: "".into() }.data(),
     };
     assert_err(env.send(ix, &[&creator, &mint]), "Paused");
+
+    // Pause also stops buys on a live launch, but its buyers can still get out.
+    let b = env.user(10);
+    assert_err(env.buy(&launch, &b, SOL), "Paused");
+    env.update_config(&admin, refund_pad::ConfigUpdate { paused: Some(false), ..Default::default() })
+        .unwrap();
+    env.buy(&launch, &b, SOL).unwrap();
+    env.update_config(&admin, refund_pad::ConfigUpdate { paused: Some(true), ..Default::default() })
+        .unwrap();
+    env.refund(&launch, &b, &b.pubkey()).unwrap();
+
+    // The admin cannot point migrations at any program other than Raydium CPMM.
+    let cfg = Config::try_deserialize(&mut &env.svm.get_account(&env.config).unwrap().data[..]).unwrap();
+    let mut evil = cfg.pool;
+    evil.program = system_program::ID;
+    assert_err(
+        env.update_config(&admin, refund_pad::ConfigUpdate { pool: Some(evil), ..Default::default() }),
+        "InvalidPoolAccount",
+    );
 }
 
 /// Random buys and exits from many wallets. After every step the launch

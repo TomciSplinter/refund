@@ -15,7 +15,7 @@ const bal = async () => (await connection.getBalance(me.publicKey)) / 1e9;
 console.log("launch:", await sendIxs(connection, me, [await client.createLaunch({ creator: me.publicKey, mint: mint.publicKey, feeRecipient: config.feeRecipient, name: "Devnet Smoke", symbol: "SMOKE", uri: "" })], { signers: [mint], units: COMPUTE_UNITS.createLaunch }));
 console.log("mint  :", mint.publicKey.toBase58());
 const launch = (await client.launch(mint.publicKey))!;
-const solIn = 100_000_000n;
+const solIn = BigInt(process.env.SMOKE_SOL_LAMPORTS ?? 100_000_000);
 const quote = quoteBuy(launch.terms, launch.tokensSold, solIn);
 const before = await bal();
 console.log("buy   :", await sendIxs(connection, me, [await client.buy({ buyer: me.publicKey, mint: mint.publicKey, solIn, minTokensOut: quote.tokensOut })], { units: COMPUTE_UNITS.buy }));

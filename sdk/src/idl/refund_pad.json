@@ -30,6 +30,9 @@
           "signer": true
         },
         {
+          "name": "config"
+        },
+        {
           "name": "launch",
           "writable": true
         },
@@ -597,7 +600,7 @@
     {
       "code": 6003,
       "name": "Paused",
-      "msg": "New launches are paused"
+      "msg": "Paused: no new launches or buys; refunds stay open"
     },
     {
       "code": 6004,

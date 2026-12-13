@@ -43,7 +43,7 @@ created under.
 | Supply | 1,000,000,000 (6 decimals, Token-2022 with on-mint metadata) |
 | On the curve / to the pool | 793.1M / 206.9M |
 | Virtual reserves | 21.176 SOL / 1,073M tokens |
-| SOL to bond | about 60 |
+| SOL to bond | about 60 (mainnet beta: about 20) |
 | Time to bond | 24 hours |
 | Early-exit fee | 3% |
 | Failed-launch refund fee | 1% |
@@ -54,7 +54,9 @@ created under.
 | Pool rent reserve | 0.05 SOL (about 0.042 is used; the rest goes to the fee wallet) |
 
 Hard caps in code: refund and graduation fees at most 10%, launch fee at most
-1 SOL. At graduation the pool receives the escrow minus the graduation fee,
+1 SOL. The pool program is pinned to Raydium CPMM in code (the admin can only
+choose its fee tier), and pausing stops new launches and buys while refunds
+stay open. At graduation the pool receives the escrow minus the graduation fee,
 Raydium's own pool-creation fee (0.15 SOL on mainnet, read live from Raydium's
 config) and the rent reserve: about 58.6 of 60 SOL.
 
@@ -65,6 +67,9 @@ Needs Node 22+, Rust, and the Solana CLI (2.2 or newer).
 ```
 npm install
 cargo build-sbf --manifest-path programs/refund_pad/Cargo.toml
+# for a devnet deploy instead: add `-- --features devnet` (pins devnet Raydium)
+# mainnet only accepts SBPF v3 programs (SIMD-0500): build deploys with the
+# Solana 4.x tools, `cargo-build-sbf --arch v3` (the local tests run any version)
 
 npm run localnet           # terminal 1: local node with Refund Pad + Raydium loaded
 npm run localnet:setup     # terminal 2: wallets and configs (re-run to reset terms)

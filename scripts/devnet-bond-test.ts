@@ -62,7 +62,7 @@ const keys = raydiumPoolKeys(config.pool.program, config.pool.ammConfig, bondMin
 const pool = await connection.getAccountInfo(keys.pool);
 const lp = await connection.getTokenSupply(keys.lpMint);
 console.log("status", l.status, "| pool", l.pool?.toBase58(), "| owned by Raydium:", pool?.owner.equals(config.pool.program));
-console.log("pool holds", sol((await connection.getTokenAccountBalance(keys.vaultWsol)).value.amount), "SOL and", (await connection.getTokenAccountBalance(keys.vaultMint)).value.amount, "tokens | LP supply left:", lp.value.amount);
+console.log("pool holds", sol(BigInt((await connection.getTokenAccountBalance(keys.vaultWsol)).value.amount)), "SOL and", (await connection.getTokenAccountBalance(keys.vaultMint)).value.amount, "tokens | LP supply left:", lp.value.amount);
 for (const who of [buyer, admin]) {
   await sendIxs(connection, admin, [await client.claimTokens({ payer: admin.publicKey, owner: who.publicKey, mint: bondMint })], { units: COMPUTE_UNITS.claimTokens });
   console.log("claimed for", who.publicKey.toBase58().slice(0, 6), "->", await tokens(who.publicKey, bondMint), "tokens");
