@@ -19,7 +19,8 @@ export function explain(e: unknown): string {
     [/ExitLocked/, "Early exits are closed in the final stretch before the deadline."],
     [/RefundClosed/, "Refunds are closed: this launch has bonded."],
     [/BuyTooSmall/, "The smallest buy is 0.001 SOL."],
-    [/Paused/, "New launches are paused right now."],
+    [/Paused/, "Launches and buys are paused right now. Refunds still work."],
+    [/Unauthorized/, "Only the admin wallet can do this."],
     [/insufficient (funds|lamports)/i, "Your wallet doesn’t have enough SOL for this."],
     [/blockhash not found|block height exceeded/i, "The network was slow and the transaction expired. Try again."],
   ];

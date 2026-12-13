@@ -12,6 +12,7 @@ import { createRoot } from "react-dom/client";
 import { BrowserRouter, Link, NavLink, Route, Routes } from "react-router-dom";
 import { Icon, Logo } from "./components";
 import { RPC_URL } from "./config";
+import { Admin } from "./pages/Admin";
 import { Create } from "./pages/Create";
 import { Home } from "./pages/Home";
 import { How } from "./pages/How";
@@ -46,6 +47,7 @@ function Shell() {
           <Route path="/coin/:mint" element={<Launch />} />
           <Route path="/me" element={<Portfolio />} />
           <Route path="/how" element={<How />} />
+          <Route path="/admin" element={<Admin />} />
           <Route path="*" element={<div className="wrap empty">That page doesn’t exist. <Link to="/">See all coins</Link>.</div>} />
         </Routes>
       </main>
@@ -53,7 +55,8 @@ function Shell() {
         <div className="wrap">
           <p>
             Refunds return the SOL you paid in, minus the fee shown before you buy. They cover a coin that
-            fails to bond; they don’t cover price drops after a coin starts trading. Memecoins are high risk.{" "}
+            fails to bond; they don’t cover price drops after a coin starts trading. Memecoins are high risk.
+            Refund Pad is in beta and its contract has not had a professional audit yet, so keep amounts small.{" "}
             <Link to="/how">How it works</Link>
           </p>
         </div>
