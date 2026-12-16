@@ -1,7 +1,7 @@
 // Clicks through /admin with the admin wallet against a local node: pause,
 // resume, bonding target. Needs the node and a built site (see ui-check.ts).
 //   WALLET_KEYPAIR=.localnet/admin.json npx tsx scripts/admin-check.ts
-import { RefundPadClient, launchPda, positionPda, quoteBuy } from "@refund-pad/sdk";
+import { PROGRAM_ID, RefundPadClient, launchPda, positionPda, quoteBuy } from "@refund-pad/sdk";
 import { Connection, Keypair, PublicKey, Transaction, VersionedTransaction } from "@solana/web3.js";
 import assert from "node:assert/strict";
 import { mkdirSync, readFileSync } from "node:fs";
@@ -145,6 +145,27 @@ try {
   });
   ok(`bonding target set to ${Number(t) / 1e9} SOL`);
   await shot("admin-done");
+
+  // Closing the program (only where the test wallet is the upgrade authority: CLOSE_TEST=1).
+  if (process.env.CLOSE_TEST) {
+    await waitText("Close Refund Pad for good");
+    const disabled = await page.$eval(".btn.danger", (b) => (b as HTMLButtonElement).disabled);
+    assert.ok(disabled, "close button is disabled while not paused");
+    ok("close panel shown to the upgrade authority; button locked while open");
+    await clickText(".btn", "Pause launches and buys");
+    await until("paused on chain", async () => (await client.config())!.paused);
+    await waitText("Coins holding SOL");
+    await setInput("#confirmClose", "CLOSE REFUND PAD");
+    await sleep(800);
+    const before = await connection.getBalance(wallet.publicKey);
+    await clickText(".btn", "Close the program");
+    const programData = PublicKey.findProgramAddressSync([PROGRAM_ID.toBuffer()], new PublicKey("BPFLoaderUpgradeab1e11111111111111111111111"))[0];
+    await until("program closed", async () => !(await connection.getAccountInfo(programData)) || null);
+    await waitText("Refund Pad is closed");
+    const back = (await connection.getBalance(wallet.publicKey)) - before;
+    await shot("admin-closed");
+    ok(`program closed from the page; ${back / 1e9} SOL rent returned to the authority wallet`);
+  }
   assert.deepEqual(errors, [], "no errors in the browser console");
   console.log("\nADMIN CHECK PASSED");
 } finally {
