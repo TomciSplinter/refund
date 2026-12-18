@@ -5,7 +5,7 @@
  * IDL can be found at `target/idl/refund_pad.json`.
  */
 export type RefundPad = {
-  "address": "F6MyXd5o7SMnhwsLmKiznTt33xKxSL5MgDRXHbYtFXeR",
+  "address": "597f3jvscvkS5HUKkcnTnsjwRHsAXof6cNHugbHZEHaP",
   "metadata": {
     "name": "refundPad",
     "version": "0.1.0",

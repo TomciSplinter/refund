@@ -12,7 +12,7 @@ const config = (await client.config())!;
 const mint = Keypair.generate();
 const bal = async () => (await connection.getBalance(me.publicKey)) / 1e9;
 
-console.log("launch:", await sendIxs(connection, me, [await client.createLaunch({ creator: me.publicKey, mint: mint.publicKey, feeRecipient: config.feeRecipient, name: "Devnet Smoke", symbol: "SMOKE", uri: "" })], { signers: [mint], units: COMPUTE_UNITS.createLaunch }));
+console.log("launch:", await sendIxs(connection, me, [await client.createLaunch({ creator: me.publicKey, mint: mint.publicKey, feeRecipient: config.feeRecipient, name: process.env.SMOKE_NAME ?? "Smoke Test", symbol: "SMOKE", uri: "" })], { signers: [mint], units: COMPUTE_UNITS.createLaunch }));
 console.log("mint  :", mint.publicKey.toBase58());
 const launch = (await client.launch(mint.publicKey))!;
 const solIn = BigInt(process.env.SMOKE_SOL_LAMPORTS ?? 100_000_000);

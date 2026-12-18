@@ -1,4 +1,6 @@
+import { PROGRAM_ID } from "@refund-pad/sdk";
 import { Keypair } from "@solana/web3.js";
+import { join } from "node:path";
 import { existsSync, readFileSync } from "node:fs";
 
 const num = (name: string, fallback: number) => {
@@ -11,7 +13,8 @@ export const env = {
   port: num("PORT", 8787),
   host: process.env.HOST ?? "0.0.0.0",
   /** Where the SQLite file, uploaded images and metadata are kept. */
-  dataDir: process.env.DATA_DIR ?? "./data",
+  // One folder per deployed program, so a redeploy at a new address starts with a clean database.
+  dataDir: join(process.env.DATA_DIR ?? "./data", PROGRAM_ID.toBase58().slice(0, 8)),
   /** Public base URL of this server. Goes into on-chain metadata URIs. */
   publicUrl: (process.env.PUBLIC_URL ?? "http://127.0.0.1:8787").replace(/\/$/, ""),
   /** Browser origins allowed to call the API. Comma separated, or * for any. */

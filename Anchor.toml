@@ -6,10 +6,10 @@ resolution = false
 skip-lint = false
 
 [programs.localnet]
-refund_pad = "F6MyXd5o7SMnhwsLmKiznTt33xKxSL5MgDRXHbYtFXeR"
+refund_pad = "597f3jvscvkS5HUKkcnTnsjwRHsAXof6cNHugbHZEHaP"
 
 [programs.devnet]
-refund_pad = "F6MyXd5o7SMnhwsLmKiznTt33xKxSL5MgDRXHbYtFXeR"
+refund_pad = "597f3jvscvkS5HUKkcnTnsjwRHsAXof6cNHugbHZEHaP"
 
 [provider]
 cluster = "localnet"
