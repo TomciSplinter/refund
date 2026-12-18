@@ -2,7 +2,7 @@
 // and create the pool and deliver tokens for a coin that bonds, with nobody else acting.
 // Uses a temporarily tiny, short-lived curve; the real terms are restored right after the two coins exist.
 //   RPC_URL=https://api.devnet.solana.com ADMIN_KEYPAIR=.devnet/deployer.json KEEPER=<keeper address> \
-//   API_URL=https://api.refundpad.xyz npx tsx scripts/devnet-keeper-test.ts
+//   API_URL=https://api.undopad.xyz npx tsx scripts/devnet-keeper-test.ts
 import { COMPUTE_UNITS, RefundPadClient, ata, graduationTarget, quoteBuy, sendIxs, type Terms } from "@refund-pad/sdk";
 import { Connection, Keypair, PublicKey } from "@solana/web3.js";
 import assert from "node:assert/strict";
