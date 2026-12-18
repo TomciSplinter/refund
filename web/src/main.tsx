@@ -2,6 +2,7 @@ import "./polyfill";
 
 import "@fontsource-variable/bricolage-grotesque";
 import "@fontsource-variable/figtree";
+import "@fontsource/lobster";
 import "@solana/wallet-adapter-react-ui/styles.css";
 import "./styles.css";
 

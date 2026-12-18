@@ -50,8 +50,8 @@ function Chart({ points }: { points: { time: number; priceSol: number }[] }) {
     <svg className="chart" viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="Price over time">
       <defs>
         <linearGradient id="chart-fill" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#d10f64" stopOpacity="0.28" />
-          <stop offset="1" stopColor="#d10f64" stopOpacity="0" />
+          <stop offset="0" stopColor="#2e3bff" stopOpacity="0.28" />
+          <stop offset="1" stopColor="#2e3bff" stopOpacity="0" />
         </linearGradient>
       </defs>
       <path className="area" d={`${d} V 100 H 0 Z`} />
