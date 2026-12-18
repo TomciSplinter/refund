@@ -1,4 +1,4 @@
-// One wallet interface for the whole site.
+// One wallet interface for the whole site: browser wallets, plus email sign-in when configured.
 // Always: browser wallets (Phantom, Solflare...) through wallet-adapter.
 // When VITE_PRIVY_APP_ID is set: also "continue with email", which gives the visitor a Privy embedded wallet.
 import { PrivyProvider, usePrivy } from "@privy-io/react-auth";
