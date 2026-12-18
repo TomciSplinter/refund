@@ -14,7 +14,7 @@ import { duration, pct, short, sol } from "../format";
 const UNITS = 60_000;
 const LOADER = new PublicKey("BPFLoaderUpgradeab1e11111111111111111111111");
 const PROGRAM_DATA = PublicKey.findProgramAddressSync([PROGRAM_ID.toBuffer()], LOADER)[0];
-const CLOSE_WORD = "CLOSE REFUND PAD";
+const CLOSE_WORD = "CLOSE UNDO PAD";
 
 /** Who may upgrade or close the program, read from its program data account. */
 async function upgradeAuthority(connection: { getAccountInfo(k: PublicKey): Promise<{ data: Uint8Array } | null> }) {
@@ -106,13 +106,13 @@ export function Admin() {
     setOpenCount(open);
     if (open > 0) return setProblem(`${open} coin${open === 1 ? " still holds" : "s still hold"} buyers’ SOL. Wait until every escrow is empty.`);
     if (confirmWord.trim() !== CLOSE_WORD) return setProblem(`Type ${CLOSE_WORD} to confirm.`);
-    if (await send("Close Refund Pad for good", [closeProgramIx(publicKey, publicKey)], 20_000)) setClosed(true);
+    if (await send("Close Undo Pad for good", [closeProgramIx(publicKey, publicKey)], 20_000)) setClosed(true);
   };
 
   if (closed) {
     return (
       <div className="wrap">
-        <h1 className="page-title">Refund Pad is closed</h1>
+        <h1 className="page-title">Undo Pad is closed</h1>
         <p className="soft">The program is deleted and its rent deposit went to your wallet. This address can’t be used again.</p>
       </div>
     );
@@ -205,7 +205,7 @@ export function Admin() {
 
           {isAuthority && (
             <div className="panel danger" style={{ marginTop: 20 }}>
-              <h2>Close Refund Pad for good</h2>
+              <h2>Close Undo Pad for good</h2>
               <p className="note">
                 Deletes the program and returns its rent deposit to this wallet. The site stops working, every coin
                 stops working, and this program address can never be used again. Only possible while paused and

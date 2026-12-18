@@ -1,7 +1,7 @@
 import "./polyfill";
 
-import "@fontsource-variable/jost";
-import "@fontsource-variable/hanken-grotesk";
+import "@fontsource-variable/bricolage-grotesque";
+import "@fontsource-variable/figtree";
 import "@solana/wallet-adapter-react-ui/styles.css";
 import "./styles.css";
 
@@ -24,7 +24,7 @@ function Shell() {
     <>
       <header className="topbar">
         <div className="topbar-inner">
-          <Link to="/" className="brand"><Logo />refund pad</Link>
+          <Link to="/" className="brand"><Logo />undo pad</Link>
           <nav className="nav" aria-label="Main">
             <NavLink to="/" end>Coins</NavLink>
             <NavLink to="/create">Launch</NavLink>
@@ -56,7 +56,7 @@ function Shell() {
           <p>
             Refunds return the SOL you paid in, minus the fee shown before you buy. They cover a coin that
             fails to bond; they don’t cover price drops after a coin starts trading. Memecoins are high risk.
-            Refund Pad is in beta and its contract has not had a professional audit yet, so keep amounts small.{" "}
+            Undo Pad is in beta and its contract has not had a professional audit yet, so keep amounts small.{" "}
             <Link to="/how">How it works</Link>
           </p>
         </div>

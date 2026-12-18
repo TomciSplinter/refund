@@ -117,7 +117,7 @@ export function Launch() {
   if (!data) {
     return (
       <div className="wrap empty">
-        {error ? <>This coin isn’t on Refund Pad, or it was created seconds ago and hasn’t shown up yet. <Link to="/">See all coins</Link>.</> : "Loading…"}
+        {error ? <>This coin isn’t on Undo Pad, or it was created seconds ago and hasn’t shown up yet. <Link to="/">See all coins</Link>.</> : "Loading…"}
       </div>
     );
   }

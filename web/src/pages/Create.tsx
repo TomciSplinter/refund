@@ -95,11 +95,11 @@ export function Create() {
         <div className="panel">
           <div className="field">
             <label htmlFor="name">Name</label>
-            <input id="name" className="input" maxLength={32} value={form.name} onChange={set("name")} placeholder="Refund Cat" required />
+            <input id="name" className="input" maxLength={32} value={form.name} onChange={set("name")} placeholder="Undo Cat" required />
           </div>
           <div className="field">
             <label htmlFor="symbol">Ticker</label>
-            <input id="symbol" className="input" maxLength={10} value={form.symbol} onChange={set("symbol")} placeholder="RCAT" required />
+            <input id="symbol" className="input" maxLength={10} value={form.symbol} onChange={set("symbol")} placeholder="UCAT" required />
           </div>
           <div className="field">
             <label htmlFor="image">Image</label>

@@ -30,10 +30,10 @@ export function Home() {
       <section className="hero">
         <img className="hero-img" src="/hero.webp" alt="" />
         <div className="wrap hero-copy">
-          <h1>If it doesn’t bond, you get your SOL back.</h1>
+          <h1>Bad launch? Undo.</h1>
           <p>
-            Every coin here has a deadline to sell out its bonding curve. If it makes it, it starts trading
-            on Raydium with its liquidity locked. If it doesn’t, every buyer is refunded automatically.
+            Every coin gets 24 hours to sell out its bonding curve. If it makes it, it trades on Raydium with
+            its liquidity locked. If it doesn’t, the launch is undone and every buyer gets their SOL back.
           </p>
           <div className="hero-actions">
             <Link className="btn" to="/create">Launch a coin</Link>
@@ -51,7 +51,7 @@ export function Home() {
         ))}
       </div>
 
-      {error && !data && <p className="empty">Can’t reach the Refund Pad server right now. {error}</p>}
+      {error && !data && <p className="empty">Can’t reach the Undo Pad server right now. {error}</p>}
       {data && data.launches.length === 0 && (
         <p className="empty">
           {EMPTY[filter]} <Link to="/create">Launch one</Link>.

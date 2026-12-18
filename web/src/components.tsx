@@ -5,21 +5,15 @@ import type { TxState } from "./chain";
 import { explorer } from "./config";
 import { duration, sol } from "./format";
 
-/** The mark: the banner's U-turn sign as a soft glass arrow on magenta. */
+/** The mark: the undo arrow on a pressed blue key. */
 export function Logo() {
   return (
     <svg viewBox="0 0 240 240" aria-hidden="true">
-      <defs>
-        <linearGradient id="logo-bg" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#f67aaa" />
-          <stop offset="0.55" stopColor="#ec3f7e" />
-          <stop offset="1" stopColor="#c80d5e" />
-        </linearGradient>
-      </defs>
-      <rect width="240" height="240" rx="66" fill="url(#logo-bg)" />
+      <rect width="240" height="240" rx="58" fill="#1b25c9" />
+      <rect width="240" height="222" rx="58" fill="#2e3bff" />
       <g fill="none" stroke="#fff" strokeWidth="24" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M154 176V102a32 32 0 0 0-64 0v62" />
-        <path d="M118 140 90 170 62 140" />
+        <path d="M76 92h72a44 44 0 0 1 0 88h-42" />
+        <path d="M108 56 72 92l36 36" />
       </g>
     </svg>
   );
@@ -27,7 +21,7 @@ export function Logo() {
 
 const ICONS = {
   check: <path d="m5 12.5 4.5 4.5L19 7.5" />,
-  uturn: <path d="M15.5 19V9.5a4.5 4.5 0 0 0-9 0V17M3 13.5 6.5 17l3.5-3.5" />,
+  uturn: <path d="M9 14 4.5 9.5 9 5M4.5 9.5H14a5 5 0 0 1 0 10h-3" />,
   clock: <path d="M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17ZM12 7.5V12l3 2" />,
   rise: <path d="M4 17.5 9.5 12l3.5 3.5L20 8.5M14.5 8.5H20V14" />,
   coins: <path d="M4 4.5h6.5V11H4zM13.5 4.5H20V11h-6.5zM4 14h6.5v6.5H4zM13.5 14H20v6.5h-6.5z" />,
@@ -54,8 +48,8 @@ export function CoinImage({ launch, big }: { launch: Pick<ApiLaunch, "image" | "
 }
 
 // Three looks, each with its own icon so they never depend on colour alone:
-// still bonding (glass), bonded (amber, the road's centre line), refunded
-// (magenta, the sign).
+// still bonding (glass), bonded (green), refunded
+// (undo blue).
 const CHIPS: Record<LaunchPhase, { text: string; tone: "bonding" | "bonded" | "refunded"; icon: keyof typeof ICONS }> = {
   live: { text: "Bonding", tone: "bonding", icon: "rise" },
   locked: { text: "Final stretch", tone: "bonding", icon: "clock" },

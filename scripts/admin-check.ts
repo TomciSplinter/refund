@@ -148,20 +148,20 @@ try {
 
   // Closing the program (only where the test wallet is the upgrade authority: CLOSE_TEST=1).
   if (process.env.CLOSE_TEST) {
-    await waitText("Close Refund Pad for good");
+    await waitText("Close Undo Pad for good");
     const disabled = await page.$eval(".btn.danger", (b) => (b as HTMLButtonElement).disabled);
     assert.ok(disabled, "close button is disabled while not paused");
     ok("close panel shown to the upgrade authority; button locked while open");
     await clickText(".btn", "Pause launches and buys");
     await until("paused on chain", async () => (await client.config())!.paused);
     await waitText("Coins holding SOL");
-    await setInput("#confirmClose", "CLOSE REFUND PAD");
+    await setInput("#confirmClose", "CLOSE UNDO PAD");
     await sleep(800);
     const before = await connection.getBalance(wallet.publicKey);
     await clickText(".btn", "Close the program");
     const programData = PublicKey.findProgramAddressSync([PROGRAM_ID.toBuffer()], new PublicKey("BPFLoaderUpgradeab1e11111111111111111111111"))[0];
     await until("program closed", async () => !(await connection.getAccountInfo(programData)) || null);
-    await waitText("Refund Pad is closed");
+    await waitText("Undo Pad is closed");
     const back = (await connection.getBalance(wallet.publicKey)) - before;
     await shot("admin-closed");
     ok(`program closed from the page; ${back / 1e9} SOL rent returned to the authority wallet`);
