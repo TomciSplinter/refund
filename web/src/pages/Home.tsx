@@ -30,7 +30,7 @@ export function Home() {
       <section className="hero">
         <img className="hero-img" src="/hero.webp" alt="" />
         <div className="wrap hero-copy">
-          <h1>Every launch comes with an<span className="script">undo.</span></h1>
+          <h1>Bad launch?<span className="script">undo.</span></h1>
           <p>
             Every coin gets 24 hours to sell out its bonding curve. If it makes it, it trades on Raydium with
             its liquidity locked. If it doesn’t, the launch is undone and every buyer gets their SOL back.
