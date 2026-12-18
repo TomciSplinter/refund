@@ -303,3 +303,8 @@ p { margin: 0; }
 .ewallet { position: relative; }
 .ewallet-menu { position: absolute; right: 0; top: calc(100% + 10px); z-index: 50; width: min(340px, 86vw); display: grid; gap: 10px; }
 .ewallet-menu code { font-size: 12px; word-break: break-all; padding: 10px; border-radius: 12px; background: #eef1ff; color: #0a1066; }
+
+/* X link in the top bar */
+.xlink { display: grid; place-items: center; width: 44px; height: 44px; flex: none; margin: 0 -10px 0 0; border-radius: 999px; color: #fff; background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.3); transition: background 0.15s; }
+.xlink:hover { background: rgba(255, 255, 255, 0.24); }
+.xlink:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
