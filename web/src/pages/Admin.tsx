@@ -2,8 +2,7 @@
 // navigation; open /admin. Every change applies to coins launched afterwards,
 // except pause, which also stops buys on live coins (refunds stay open).
 import { PROGRAM_ID, graduationTarget, type ConfigInfo, type Terms } from "@refund-pad/sdk";
-import { useWallet } from "@solana/wallet-adapter-react";
-import { useWalletModal } from "@solana/wallet-adapter-react-ui";
+import { useAppWallet } from "../wallet";
 import { PublicKey, TransactionInstruction } from "@solana/web3.js";
 import { useCallback, useEffect, useState } from "react";
 import { API_URL } from "../config";
@@ -60,8 +59,7 @@ function virtualSolFor(terms: Terms, target: bigint): bigint {
 
 export function Admin() {
   const client = useClient();
-  const { publicKey } = useWallet();
-  const { setVisible: openWalletPicker } = useWalletModal();
+  const { publicKey, connect: connectWallet } = useAppWallet();
   const { state, send } = useSend();
   const [config, setConfig] = useState<ConfigInfo | null>(null);
   const [problem, setProblem] = useState("");
@@ -169,7 +167,7 @@ export function Admin() {
         <aside>
           <div className="panel">
             {!publicKey ? (
-              <button type="button" className="btn wide" onClick={() => openWalletPicker(true)}>Connect the admin wallet</button>
+              <button type="button" className="btn wide" onClick={() => connectWallet()}>Connect the admin wallet</button>
             ) : !isAdmin ? (
               <p className="soft">This wallet isn’t the admin. Connect {short(config.admin.toBase58())} to make changes.</p>
             ) : (

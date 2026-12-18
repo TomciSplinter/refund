@@ -7,7 +7,7 @@ import "@solana/wallet-adapter-react-ui/styles.css";
 import "./styles.css";
 
 import { ConnectionProvider, WalletProvider } from "@solana/wallet-adapter-react";
-import { WalletModalProvider, WalletMultiButton } from "@solana/wallet-adapter-react-ui";
+import { WalletModalProvider } from "@solana/wallet-adapter-react-ui";
 import React from "react";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter, Link, NavLink, Route, Routes } from "react-router-dom";
@@ -19,6 +19,7 @@ import { Home } from "./pages/Home";
 import { How } from "./pages/How";
 import { Launch } from "./pages/Launch";
 import { Portfolio } from "./pages/Portfolio";
+import { AppWalletProvider, WalletButton } from "./wallet";
 
 function Shell() {
   return (
@@ -32,7 +33,7 @@ function Shell() {
             <NavLink to="/me">My buys</NavLink>
             <NavLink to="/how">How it works</NavLink>
           </nav>
-          <WalletMultiButton />
+          <WalletButton />
         </div>
       </header>
       <nav className="tabbar" aria-label="Main">
@@ -72,9 +73,11 @@ createRoot(document.getElementById("root")!).render(
       {/* Wallets that support the Wallet Standard (Phantom, Solflare, Backpack...) are found automatically. */}
       <WalletProvider wallets={[]} autoConnect>
         <WalletModalProvider>
-          <BrowserRouter>
-            <Shell />
-          </BrowserRouter>
+          <AppWalletProvider>
+            <BrowserRouter>
+              <Shell />
+            </BrowserRouter>
+          </AppWalletProvider>
         </WalletModalProvider>
       </WalletProvider>
     </ConnectionProvider>

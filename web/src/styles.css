@@ -295,3 +295,11 @@ p { margin: 0; }
 .panel.danger { box-shadow: 0 0 0 2px rgba(220, 40, 90, 0.7), 0 30px 60px -30px rgba(0, 0, 60, 0.9); }
 .btn.danger { background: linear-gradient(180deg, #b3123f, #8f0c31); }
 .btn.danger:hover:not(:disabled) { background: linear-gradient(180deg, #9e0f37, #7a0a2a); }
+
+/* Connect choice + email wallet menu */
+.choice-back { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 20px; background: rgba(0, 6, 80, 0.6); backdrop-filter: blur(6px); }
+.choice { width: min(440px, 100%); display: grid; gap: 12px; }
+.choice h3 { margin: 0 0 4px; }
+.ewallet { position: relative; }
+.ewallet-menu { position: absolute; right: 0; top: calc(100% + 10px); z-index: 50; width: min(340px, 86vw); display: grid; gap: 10px; }
+.ewallet-menu code { font-size: 12px; word-break: break-all; padding: 10px; border-radius: 12px; background: #eef1ff; color: #0a1066; }

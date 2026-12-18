@@ -1,6 +1,5 @@
 import { COMPUTE_UNITS, graduationTarget, quoteBuy, type ConfigInfo } from "@refund-pad/sdk";
-import { useWallet } from "@solana/wallet-adapter-react";
-import { useWalletModal } from "@solana/wallet-adapter-react-ui";
+import { useAppWallet } from "../wallet";
 import { Keypair } from "@solana/web3.js";
 import { useEffect, useState, type FormEvent } from "react";
 import { useNavigate } from "react-router-dom";
@@ -21,10 +20,9 @@ const readAsDataUrl = (file: File) =>
 
 export function Create() {
   const client = useClient();
-  const { publicKey } = useWallet();
+  const { publicKey, connect: connectWallet } = useAppWallet();
   const navigate = useNavigate();
   const { state, send } = useSend();
-  const { setVisible: openWalletPicker } = useWalletModal();
   const [config, setConfig] = useState<ConfigInfo | null>(null);
   const [form, setForm] = useState({ name: "", symbol: "", description: "", twitter: "", telegram: "", website: "", firstBuy: "" });
   const [image, setImage] = useState<string>("");
@@ -160,7 +158,7 @@ export function Create() {
                 {busy ? "Launching…" : config?.paused ? "New launches are paused" : "Launch coin"}
               </button>
             ) : (
-              <button type="button" className="btn wide" style={{ marginTop: 16 }} onClick={() => openWalletPicker(true)}>Connect wallet to launch</button>
+              <button type="button" className="btn wide" style={{ marginTop: 16 }} onClick={() => connectWallet()}>Connect wallet to launch</button>
             )}
             {problem && <div className="notice error" role="alert">{problem}</div>}
             <TxNotice state={state} />

@@ -1,5 +1,6 @@
 import { RefundPadClient, withComputeBudget } from "@refund-pad/sdk";
-import { useConnection, useWallet } from "@solana/wallet-adapter-react";
+import { useConnection } from "@solana/wallet-adapter-react";
+import { useAppWallet } from "./wallet";
 import { Transaction, type Signer, type TransactionInstruction } from "@solana/web3.js";
 import { useCallback, useMemo, useState } from "react";
 
@@ -38,7 +39,7 @@ export type TxState =
 /** Sign with the connected wallet, send, and wait for confirmation. */
 export function useSend() {
   const { connection } = useConnection();
-  const wallet = useWallet();
+  const wallet = useAppWallet();
   const [state, setState] = useState<TxState>({ status: "idle" });
 
   const send = useCallback(
@@ -63,8 +64,10 @@ export function useSend() {
           const signed = await wallet.signTransaction(tx);
           for (const s of signers) signed.partialSign(s);
           signature = await connection.sendRawTransaction(signed.serialize(), { preflightCommitment: "confirmed" });
-        } else {
+        } else if (wallet.sendTransaction) {
           signature = await wallet.sendTransaction(tx, connection, { signers });
+        } else {
+          throw new Error("This wallet can't sign transactions.");
         }
         const res = await connection.confirmTransaction({ signature, ...latest }, "confirmed");
         if (res.value.err) throw new Error("The transaction failed on-chain.");

@@ -1,5 +1,4 @@
-import { useWallet } from "@solana/wallet-adapter-react";
-import { useWalletModal } from "@solana/wallet-adapter-react-ui";
+import { useAppWallet } from "../wallet";
 import { Link } from "react-router-dom";
 import { useApi, useChainNow, type ApiLaunch } from "../api";
 import { CoinImage, StatusChip, statusLine } from "../components";
@@ -17,8 +16,7 @@ const NEXT: Record<ApiLaunch["phase"], string> = {
 };
 
 export function Portfolio() {
-  const { publicKey } = useWallet();
-  const { setVisible: openWalletPicker } = useWalletModal();
+  const { publicKey, connect: connectWallet } = useAppWallet();
   const { data, error } = useApi<{ now: number; positions: Row[] }>(
     publicKey ? `/wallets/${publicKey.toBase58()}/positions` : null,
   );
@@ -30,7 +28,7 @@ export function Portfolio() {
       {!publicKey && (
         <div className="empty">
           <p>Connect your wallet to see the coins you’ve bought into.</p>
-          <button className="btn" style={{ marginTop: 20 }} onClick={() => openWalletPicker(true)}>Connect wallet</button>
+          <button className="btn" style={{ marginTop: 20 }} onClick={() => connectWallet()}>Connect wallet</button>
         </div>
       )}
       {publicKey && error && !data && <p className="empty">Can’t load your buys right now. {error}</p>}

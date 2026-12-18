@@ -6,8 +6,8 @@ import {
   type PositionInfo,
   type Terms,
 } from "@refund-pad/sdk";
-import { useConnection, useWallet } from "@solana/wallet-adapter-react";
-import { useWalletModal } from "@solana/wallet-adapter-react-ui";
+import { useConnection } from "@solana/wallet-adapter-react";
+import { useAppWallet } from "../wallet";
 import { PublicKey } from "@solana/web3.js";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Link, useParams } from "react-router-dom";
@@ -87,9 +87,8 @@ export function Launch() {
 
   const client = useClient();
   const { connection } = useConnection();
-  const { publicKey } = useWallet();
+  const { publicKey, connect: connectWallet } = useAppWallet();
   const { state, send, reset } = useSend();
-  const { setVisible: openWalletPicker } = useWalletModal();
   const [position, setPosition] = useState<PositionInfo | null>(null);
   const [balance, setBalance] = useState<bigint | null>(null);
   const [amount, setAmount] = useState("0.5");
@@ -308,7 +307,7 @@ export function Launch() {
                   {pending ? "Waiting for wallet…" : tooSmall ? "Minimum is 0.001 SOL" : tooPoor ? "Not enough SOL" : quote?.fillsCurve ? "Buy and bond it" : "Buy"}
                 </button>
               ) : (
-                <button className="btn wide" style={{ marginTop: 16 }} onClick={() => openWalletPicker(true)}>Connect wallet to buy</button>
+                <button className="btn wide" style={{ marginTop: 16 }} onClick={() => connectWallet()}>Connect wallet to buy</button>
               )}
               {quote?.fillsCurve && <p className="note">This buy sells out the curve. You’re charged only what’s left, and the coin bonds.</p>}
               <p className="note soft">
