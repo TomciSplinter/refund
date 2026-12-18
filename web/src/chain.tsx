@@ -22,6 +22,7 @@ export function explain(e: unknown): string {
     [/Paused/, "Launches and buys are paused right now. Refunds still work."],
     [/Unauthorized/, "Only the admin wallet can do this."],
     [/insufficient (funds|lamports)/i, "Your wallet doesn’t have enough SOL for this."],
+    [/Simulation failed/, "This transaction would fail right now, so it wasn’t sent. Check your SOL balance and try again."],
     [/blockhash not found|block height exceeded/i, "The network was slow and the transaction expired. Try again."],
   ];
   for (const [re, text] of known) if (re.test(msg)) return text;
@@ -50,7 +51,21 @@ export function useSend() {
       try {
         const latest = await connection.getLatestBlockhash("confirmed");
         const tx = new Transaction({ feePayer: wallet.publicKey, ...latest }).add(...withComputeBudget(ixs, units));
-        const signature = await wallet.sendTransaction(tx, connection, { signers });
+        // Check the transaction first: wallets block requests they can't simulate.
+        const sim = await connection.simulateTransaction(tx);
+        if (sim.value.err) {
+          throw new Error(`Simulation failed: ${(sim.value.logs ?? []).join(" ").slice(-600) || JSON.stringify(sim.value.err)}`);
+        }
+        let signature: string;
+        if (wallet.signTransaction) {
+          // The wallet signs first, then any extra signer (a new coin's mint key),
+          // and we send it ourselves. This is the order Phantom asks for.
+          const signed = await wallet.signTransaction(tx);
+          for (const s of signers) signed.partialSign(s);
+          signature = await connection.sendRawTransaction(signed.serialize(), { preflightCommitment: "confirmed" });
+        } else {
+          signature = await wallet.sendTransaction(tx, connection, { signers });
+        }
         const res = await connection.confirmTransaction({ signature, ...latest }, "confirmed");
         if (res.value.err) throw new Error("The transaction failed on-chain.");
         setState({ status: "done", label, signature });
